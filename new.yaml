@@ -1,0 +1,19 @@
+name: Run Sanity Tests on LambdaTest
+on:
+  workflow_dispatch:
+jobs:
+  sanity-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Sanity Test on LambdaTest
+        run: |
+          echo "Triggering sanity tests on LambdaTest"
+          response=$(curl --location 'https://test-manager-api.lambdatest.com/api/atm/v1/hyperexecute' \
+          --header 'Content-Type: application/json' \
+          --header 'Authorization: Basic dmFydW5rdW1hcmI6TFRfc2QxRE1ROElQWGdrbUFzd2FwclIxbXRrV0hmYVRUR0REOFNmQmRuSE0zRXRxT08=' \
+          --data '{
+            "test_run_id": "01KEFCHD2WJE53ETQRSPF7A7Y6",
+            "concurrency": 1,
+            "title": "New_test"
+          }')
+          echo "Response: $response"
